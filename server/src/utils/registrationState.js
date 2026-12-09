@@ -4,6 +4,7 @@ export function getRegistrationState(event, now = new Date()) {
 
   if (event.status === 'cancelled') return closed('cancelled', 'This event has been cancelled.');
   if (event.status !== 'published') return closed('unpublished', 'This event is not published yet.');
+  if (now > event.endsAt) return closed('over', 'This event has already taken place.');
   if (event.registrationsClosed) return closed('closed', 'Registrations are closed.');
   if (now < event.registrationStartsAt) return closed('not_started', 'Registrations have not opened yet.');
   if (now > event.registrationEndsAt) return closed('ended', 'The registration period has ended.');

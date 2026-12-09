@@ -4,7 +4,7 @@ import { Registration } from '../models/Registration.js';
 export async function getDashboard(req, res) {
   const organization = req.organization._id;
   const now = new Date();
-  const fields = 'name slug date startTime status registeredCount maxRegistrations banner takenDown';
+  const fields = 'name slug date startTime endsAt status registrationsClosed registeredCount maxRegistrations banner takenDown';
   const upcomingFilter = { organization, endsAt: { $gte: now } };
 
   // Independent queries run in parallel.

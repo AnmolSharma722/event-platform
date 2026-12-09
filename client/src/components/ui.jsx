@@ -68,6 +68,7 @@ export function Alert({ children }) {
 const BADGES = {
   published: 'bg-emerald-100 text-emerald-800',
   draft: 'bg-slate-200 text-slate-700',
+  completed: 'bg-sky-100 text-sky-800',
   cancelled: 'bg-red-100 text-red-800',
   closed: 'bg-amber-100 text-amber-800',
   removed: 'bg-red-100 text-red-800',
@@ -76,6 +77,7 @@ const BADGES = {
 export function StatusBadge({ event }) {
   let status = event.status;
   if (event.takenDown) status = 'removed';
+  else if (status === 'published' && new Date(event.endsAt) < new Date()) status = 'completed';
   else if (status === 'published' && event.registrationsClosed) status = 'closed';
   const label = { removed: 'Taken down', closed: 'Registrations closed' }[status] || status;
   return <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium capitalize ${BADGES[status]}`}>{label}</span>;

@@ -22,7 +22,7 @@ function Meta({ event, className = '' }) {
     [Calendar, formatDate(event.date)],
     [Clock, `${formatTime(event.startTime)} – ${formatTime(event.endTime)}`],
     [MapPin, event.mode === 'online' ? 'Online' : event.venue],
-    [Ticket, `${event.seats.remaining} seats left`],
+    [Ticket, `${event.seats.remaining} ${event.seats.remaining === 1 ? 'seat' : 'seats'} left`],
   ];
   return (
     <ul className={`flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium ${className}`}>

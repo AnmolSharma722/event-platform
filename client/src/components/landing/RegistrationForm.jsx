@@ -157,7 +157,7 @@ export default function RegistrationForm({ event, preview, onSoldOut }) {
               <span className="min-w-0">
                 <span className="block font-medium">{category.name}</span>
                 {category.description && <span className="block text-xs opacity-70">{category.description}</span>}
-                <span className="block text-xs font-medium">{category.remaining === 0 ? 'Sold out' : `${category.remaining} seats left`}</span>
+                <span className="block text-xs font-medium">{category.remaining === 0 ? 'Sold out' : `${category.remaining} ${category.remaining === 1 ? 'seat' : 'seats'} left`}</span>
               </span>
             </label>
           ))}

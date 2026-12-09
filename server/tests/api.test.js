@@ -4,7 +4,7 @@ import { describe, test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 import mongoose from 'mongoose';
-import { MongoMemoryServer } from 'mongodb-memory-server';
+import { MongoMemoryServer } from 'mongodb-memory-server-core';
 
 const { app } = await import('../src/app.js');
 const { connectDatabase } = await import('../src/config/db.js');
@@ -212,6 +212,13 @@ describe('publishing and registration', () => {
     await mongoose.model('Event').updateOne({ _id: event._id }, { registrationEndsAt: new Date(Date.now() - 1000) });
     const ended = await register('late@example.com', vip, { age: 20 });
     assert.match(ended.body.message, /ended/i);
+
+    // Even with an open window, a finished event takes no registrations.
+    await mongoose.model('Event').updateOne(
+      { _id: event._id },
+      { registrationEndsAt: new Date(Date.now() + 60_000), endsAt: new Date(Date.now() - 1000) });
+    const over = await register('late@example.com', vip, { age: 20 });
+    assert.match(over.body.message, /taken place/i);
   });
 
   test('rejects files that are not really images', async () => {

@@ -46,7 +46,7 @@ export default function ManageEvent() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <div className="card space-y-3">
+        <div className="card min-w-0 space-y-3">
           <h2 className="font-semibold">Registrations by category</h2>
           {stats.categories.map((c) => (
             <div key={c._id}>
@@ -60,7 +60,7 @@ export default function ManageEvent() {
             </div>
           ))}
         </div>
-        <div className="card space-y-3">
+        <div className="card min-w-0 space-y-3">
           <h2 className="font-semibold">Registrations over time</h2>
           {stats.timeline.length ? <BarChart data={stats.timeline} /> : <EmptyState title="No data yet" />}
         </div>

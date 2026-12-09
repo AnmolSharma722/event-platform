@@ -67,7 +67,7 @@ export async function listEvents(req, res) {
   const events = await Event.find()
     .sort({ createdAt: -1 })
     .populate('organization', 'name')
-    .select('name slug date status takenDown takedownReason registeredCount reports organization')
+    .select('name slug date endsAt status takenDown takedownReason registeredCount reports organization')
     .lean();
   res.json({ events });
 }

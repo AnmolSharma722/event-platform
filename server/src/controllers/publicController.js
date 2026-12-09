@@ -69,6 +69,7 @@ function reserveSeat(eventId, categoryId) {
       status: 'published',
       takenDown: false,
       registrationsClosed: false,
+      endsAt: { $gte: now },
       registrationStartsAt: { $lte: now },
       registrationEndsAt: { $gte: now },
       'ticketCategories._id': categoryId,
